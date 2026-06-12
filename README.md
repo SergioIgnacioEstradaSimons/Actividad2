@@ -105,7 +105,7 @@ Necesita conocer el estado de su pedido en tiempo real.
 
 ---
 ## Modelo Canva
-![Canvas MVP](Modelo_Canvas.png)
+![Canvas MVP](Modelo%20Canvas.png)
 ## Integrante
 
 **Sergio Ignacio Estrada Simons**
