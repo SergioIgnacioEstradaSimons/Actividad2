@@ -104,7 +104,8 @@ Necesita conocer el estado de su pedido en tiempo real.
 * GitHub para control de versiones
 
 ---
-
+## Modelo Canva
+![Canvas MVP](Modelo_Canvas.png)
 ## Integrante
 
 **Sergio Ignacio Estrada Simons**
