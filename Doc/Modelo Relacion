@@ -1,0 +1,151 @@
+# 3. Modelo Relacional
+
+## Tabla: Rol
+
+| Columna | Tipo de Dato | Restricción      |
+| ------- | ------------ | ---------------- |
+| RolId   | INT          | PK, IDENTITY     |
+| Nombre  | VARCHAR(50)  | NOT NULL, UNIQUE |
+
+---
+
+## Tabla: Usuario
+
+| Columna          | Tipo de Dato | Restricción      |
+| ---------------- | ------------ | ---------------- |
+| UsuarioId        | INT          | PK, IDENTITY     |
+| Nombre           | VARCHAR(150) | NOT NULL         |
+| CI               | VARCHAR(50)  | NOT NULL, UNIQUE |
+| Correo           | VARCHAR(250) | NOT NULL, UNIQUE |
+| Password         | VARCHAR(150) | NOT NULL         |
+| NumeroTelefonico | VARCHAR(150) | NOT NULL, UNIQUE |
+| RolId            | INT          | FK, NOT NULL     |
+
+### Llave Foránea
+
+* RolId → Rol(RolId)
+
+---
+
+## Tabla: Cliente
+
+| Columna       | Tipo de Dato | Restricción      |
+| ------------- | ------------ | ---------------- |
+| ClienteId     | INT          | PK, IDENTITY     |
+| CodigoCliente | VARCHAR(250) | NOT NULL, UNIQUE |
+| UsuarioId     | INT          | FK, NOT NULL     |
+
+### Llave Foránea
+
+* UsuarioId → Usuario(UsuarioId)
+
+---
+
+## Tabla: Conductor
+
+| Columna     | Tipo de Dato | Restricción  |
+| ----------- | ------------ | ------------ |
+| ConductorId | INT          | PK, IDENTITY |
+| Licencia    | VARCHAR(250) | NOT NULL     |
+| UsuarioId   | INT          | FK, NOT NULL |
+
+### Llave Foránea
+
+* UsuarioId → Usuario(UsuarioId)
+
+---
+
+## Tabla: Vehiculo
+
+| Columna      | Tipo de Dato | Restricción  |
+| ------------ | ------------ | ------------ |
+| VehiculoId   | INT          | PK, IDENTITY |
+| TipoVehiculo | VARCHAR(50)  | NOT NULL     |
+| Placa        | VARCHAR(150) | NOT NULL     |
+| Modelo       | VARCHAR(250) | NULL         |
+| Color        | VARCHAR(100) | NOT NULL     |
+| Estado       | VARCHAR(150) | NULL         |
+
+---
+
+## Tabla: UbicacionGPS
+
+| Columna     | Tipo de Dato  | Restricción  |
+| ----------- | ------------- | ------------ |
+| UbicacionId | INT           | PK, IDENTITY |
+| Longitud    | DECIMAL(10,6) | NOT NULL     |
+| Altitud     | DECIMAL(10,6) | NOT NULL     |
+| FechaHora   | DATETIME      | NOT NULL     |
+| VehiculoId  | INT           | FK, NOT NULL |
+
+### Llave Foránea
+
+* VehiculoId → Vehiculo(VehiculoId)
+
+---
+
+## Tabla: Ruta
+
+| Columna       | Tipo de Dato  | Restricción  |
+| ------------- | ------------- | ------------ |
+| RutaId        | INT           | PK, IDENTITY |
+| FechaRuta     | DATETIME      | NOT NULL     |
+| DistanciaKm   | DECIMAL(10,6) | NOT NULL     |
+| CostoEstimado | DECIMAL(5,2)  | NOT NULL     |
+| Estado        | VARCHAR(150)  | NULL         |
+| VehiculoId    | INT           | FK, NULL     |
+| ConductorId   | INT           | FK, NULL     |
+
+### Llaves Foráneas
+
+* VehiculoId → Vehiculo(VehiculoId)
+* ConductorId → Conductor(ConductorId)
+
+---
+
+## Tabla: Alerta
+
+| Columna     | Tipo de Dato | Restricción  |
+| ----------- | ------------ | ------------ |
+| AlertaId    | INT          | PK, IDENTITY |
+| TipoAlerta  | VARCHAR(150) | NOT NULL     |
+| Descripcion | VARCHAR(250) | NULL         |
+| FechaAlerta | DATETIME     | NOT NULL     |
+| VehiculoId  | INT          | FK, NOT NULL |
+
+### Llave Foránea
+
+* VehiculoId → Vehiculo(VehiculoId)
+
+---
+
+## Tabla: Pedido
+
+| Columna          | Tipo de Dato | Restricción      |
+| ---------------- | ------------ | ---------------- |
+| PedidoId         | INT          | PK, IDENTITY     |
+| CodigoPedido     | VARCHAR(150) | NOT NULL, UNIQUE |
+| FechaRegistro    | DATETIME     | NOT NULL         |
+| DireccionEntrega | VARCHAR(250) | NOT NULL         |
+| Estado           | VARCHAR(100) | NOT NULL         |
+| ClienteId        | INT          | FK, NOT NULL     |
+| RutaId           | INT          | FK, NOT NULL     |
+
+### Llaves Foráneas
+
+* ClienteId → Cliente(ClienteId)
+* RutaId → Ruta(RutaId)
+
+---
+
+## Relaciones del Modelo
+
+* Rol (1) → (N) Usuario
+* Usuario (1) → (1) Cliente
+* Usuario (1) → (1) Conductor
+* Vehiculo (1) → (N) UbicacionGPS
+* Vehiculo (1) → (N) Ruta
+* Conductor (1) → (N) Ruta
+* Vehiculo (1) → (N) Alerta
+* Cliente (1) → (N) Pedido
+* Ruta (1) → (N) Pedido
